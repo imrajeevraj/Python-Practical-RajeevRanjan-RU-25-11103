@@ -1,0 +1,14 @@
+SERVER LOG SUMMARY
+Lines: 24
+Words (all fields): 120
+Characters (LF line endings): 1200
+INFO: 12
+WARNING: 8
+ERROR: 4
+
+Top five message words
+database: 12
+file: 8
+upload: 8
+connection: 8
+user: 4

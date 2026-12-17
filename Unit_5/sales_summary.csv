@@ -1,0 +1,7 @@
+Region,Category,sum,mean,count
+East,Books,2690.00,896.67,3
+East,Stationery,305.00,152.50,2
+North,Books,3450.00,1150.00,3
+North,Stationery,435.00,108.75,4
+South,Books,4110.00,1370.00,3
+South,Stationery,175.00,58.33,3
