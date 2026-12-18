@@ -1,5 +1,7 @@
 # Name: Rajeev Ranjan
-# Roll Number: RU - 25 - 11103
+# ERP: RU- 25 - 11103
+# Course: B.Tech CSE (AI & ML in Association with IBM)
+# Section: 3A
 # Unit: 5
 # Question: 5.1
 
