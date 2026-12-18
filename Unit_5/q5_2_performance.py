@@ -40,8 +40,8 @@ def save(fig, ax, title, filename):
 
 fig, ax = plt.subplots(figsize=(8, 5))
 bars = ax.bar(subjects, averages, color=colors, width=0.65)
-ax.bar_label(bars, fmt="%.1f", padding=4)
-ax.plot([], [], " ", label=f"Overall average {averages.mean():.1f}/100")
+ax.bar_label(bars, fmt="%.1f", label_type="center", color="white", weight="bold")
+ax.axhline(averages.mean(), color="#202632", linestyle="--", label=f"Overall average {averages.mean():.1f}/100")
 ax.legend(loc="upper left")
 ax.set(ylim=(0, 100), ylabel="Average marks out of 100")
 save(fig, ax, "Average marks by subject", "subject_averages.png")

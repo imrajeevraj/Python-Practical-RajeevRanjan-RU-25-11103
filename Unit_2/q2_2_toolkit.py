@@ -26,6 +26,18 @@ def recursive_sum(values):
     return values[middle] + recursive_sum(values[:middle]) + recursive_sum(values[middle + 1:])
 
 
+def binary_search(values, target, low, high):
+    """Return the index in a sorted list, or -1 if the target is absent."""
+    if low > high:
+        return -1
+    mid = (low + high) // 2
+    if values[mid] == target:
+        return mid
+    if values[mid] < target:
+        return binary_search(values, target, mid + 1, high)
+    return binary_search(values, target, low, mid - 1)
+
+
 def transform(values, discount=10):
     clean = list(filter(lambda x: x >= 0, values))
     evens = list(filter(lambda x: x % 2 == 0, clean))
@@ -37,7 +49,7 @@ def transform(values, discount=10):
 def main():
     global operations
     while True:
-        choice = input("1 Fibonacci, 2 factorial, 3 list sum, 4 transform, 0 exit: ")
+        choice = input("1 Fibonacci, 2 factorial, 3 list sum, 4 transform, 5 binary search, 0 exit: ")
         if choice == "0":
             break
         try:
@@ -46,12 +58,18 @@ def main():
                 if not 0 <= n <= 400:
                     raise ValueError("Choose 0 to 400.")
                 print([fibonacci(i) for i in range(n)] if choice == "1" else factorial(n))
-            elif choice in ("3", "4"):
+            elif choice in ("3", "4", "5"):
                 values = list(map(int, input("Space-separated integers: ").split()))
                 if choice == "3":
                     print(recursive_sum(values))
-                else:
+                elif choice == "4":
                     transform(values=values)
+                else:
+                    values.sort()
+                    print("Sorted list:", values)
+                    target = int(input("Search for: "))
+                    index = binary_search(values, target, 0, len(values) - 1)
+                    print(f"Found at index {index}" if index >= 0 else "Not found")
             else:
                 print("Unknown option")
                 continue

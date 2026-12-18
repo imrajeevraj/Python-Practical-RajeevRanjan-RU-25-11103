@@ -7,8 +7,9 @@ import re
 from getpass import getpass
 
 text = input("Enter a paragraph: ")
-words = re.findall(r"\w+", text)
-sentences = [s for s in re.split(r"[.!?]+", text) if s.strip()]
+# Treat an email address or a contraction as one word.
+words = re.findall(r"[\w.+-]+@[\w.-]+\.\w+|\w+(?:['-]\w+)*", text)
+sentences = [s for s in re.split(r"[!?]+|[.]+(?!\w)", text) if s.strip()]
 print("Words:", len(words), "Sentences:", len(sentences))
 for label, check in [
     ("Uppercase", str.isupper), ("Lowercase", str.islower),
